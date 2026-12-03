@@ -125,7 +125,7 @@ THEMES = {
         "value": "#a5d6ff",
         "muted": "#6e7681",
         "ascii": "#c4e2f9",
-        "terminal_portrait": "#aab7c3",
+        "terminal_portrait": "#d8d5cb",
         "jacket": "#54b6a6",
         "shirt": "#b3c8d6",
         "add": "#3fb950",
@@ -139,7 +139,7 @@ THEMES = {
         "value": "#0550ae",
         "muted": "#57606a",
         "ascii": "#113965",
-        "terminal_portrait": "#415160",
+        "terminal_portrait": "#484843",
         "jacket": "#17695f",
         "shirt": "#62788a",
         "add": "#1a7f37",
@@ -325,7 +325,7 @@ def render_ascii(theme_name: str) -> str:
         )
     out.append(
         f'  <g id="portrait" font-family="{FONT_STACK}" font-size="{size:.6f}" '
-        f'font-weight="{weight}" fill="{colors[color_role]}">'
+        f'font-weight="{weight}" fill="{colors[color_role]}" xml:space="preserve">'
     )
     for i, row in enumerate(rows):
         y = top + (i + 0.8) * size

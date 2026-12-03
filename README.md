@@ -5,7 +5,7 @@ MUST AI student
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark_mode.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/light_mode.svg">
-  <img alt="ASCII portrait beside a terminal-style overview of my setup, languages, and GitHub stats" src="assets/dark_mode.svg">
+  <img alt="ASCII skeleton with a skull and rib cage beside a terminal-style overview of my setup, languages, and GitHub stats" src="assets/dark_mode.svg">
 </picture>
 
 ## GitHub activity
