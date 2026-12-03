@@ -87,6 +87,18 @@ PHOTO_GLYPHS = (
     ":_~", "!/\\", "r^+", "lct()", "ivY7", "xsfJ",
     "nCeyo", "akZP", "AShG", "dKE8", "WNM@",
 )
+# Clothing marks in ascii.txt retain their own colors rather than following the
+# inverted photo-tone ramp. Values are glyph, opacity, and theme color role.
+CLOTHING_INK = {
+    ";": (":", "0.58", "jacket"),
+    "=": ("=", "0.62", "jacket"),
+    "*": ("+", "0.82", "jacket"),
+    "[": ("/", "0.96", "jacket"),
+    "]": ("\\", "0.96", "jacket"),
+    "{": ("o", "0.86", "shirt"),
+    "}": ("-", "0.82", "shirt"),
+    ">": ("_", "0.96", "shirt"),
+}
 
 PANEL_X = 412
 Y0 = 30
@@ -113,6 +125,8 @@ THEMES = {
         "value": "#a5d6ff",
         "muted": "#6e7681",
         "ascii": "#c4e2f9",
+        "jacket": "#54b6a6",
+        "shirt": "#b3c8d6",
         "add": "#3fb950",
         "del": "#f85149",
         "term": "#c9d1d9",
@@ -124,6 +138,8 @@ THEMES = {
         "value": "#0550ae",
         "muted": "#57606a",
         "ascii": "#113965",
+        "jacket": "#17695f",
+        "shirt": "#62788a",
         "add": "#1a7f37",
         "del": "#cf222e",
         "term": "#24292f",
@@ -262,7 +278,7 @@ def build_lines() -> list:
 
 # ── Rendering ─────────────────────────────────────────────────────────────────
 
-def photo_ink(light: bool) -> dict[str, tuple[str, str]]:
+def photo_ink(light: bool) -> dict[str, tuple[str, str, str]]:
     """Select the glyph and ink strength for each source tone on this background."""
     ink = {}
     last = len(PHOTO_TONES) - 1
@@ -274,8 +290,8 @@ def photo_ink(light: bool) -> dict[str, tuple[str, str]]:
         glyphs = PHOTO_GLYPHS[round(min_weight + (max_weight - min_weight) * strength)]
         opacity = f"{0.42 + 0.56 * strength ** 0.8:.2f}"
         for j, mark in enumerate(marks):
-            ink[mark] = (glyphs[j % len(glyphs)], opacity)
-    return ink
+            ink[mark] = (glyphs[j % len(glyphs)], opacity, "ascii")
+    return ink | CLOTHING_INK
 
 
 def render_ascii(theme_name: str) -> str:
@@ -288,6 +304,7 @@ def render_ascii(theme_name: str) -> str:
     source = ASCII_FILE.read_text(encoding="utf-8").splitlines()
     cols, height = grid_size(source)
     rows = refit(source, cols, height)
+    colors = THEMES[theme_name]
     ink = photo_ink(theme_name == "light")
     toned = (cols, height) == PORTRAIT_GRID and set("".join(source)).issubset(ink.keys() | {" "})
     size = ASCII_HEIGHT / height
@@ -317,9 +334,12 @@ def render_ascii(theme_name: str) -> str:
                 continue
             positions = " ".join(f"{ASCII_X + column * advance:g}" for column, _ in cells)
             runs = []
-            for opacity, group in groupby((glyph for _, glyph in cells), key=lambda glyph: glyph[1]):
-                text = escape("".join(char for char, _ in group))
-                runs.append(f'<tspan fill-opacity="{opacity}">{text}</tspan>')
+            for (opacity, role), group in groupby(
+                (glyph for _, glyph in cells), key=lambda glyph: glyph[1:]
+            ):
+                text = escape("".join(char for char, _, _ in group))
+                fill = f' fill="{colors[role]}"' if role != "ascii" else ""
+                runs.append(f'<tspan fill-opacity="{opacity}"{fill}>{text}</tspan>')
             out.append(f'    <text x="{positions}" y="{y:g}">{"".join(runs)}</text>')
         else:
             text = escape(row.rstrip(" ")).replace(" ", "&#160;")
