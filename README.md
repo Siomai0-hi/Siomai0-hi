@@ -1,8 +1,6 @@
-# Hair ylna busad n zail
+# Өндөг анхдагч уу? Тахиа анхдагч УУ?
 
 MUST AI student
-
-Machine learning, Agentic AI
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark_mode.svg">
