@@ -7,7 +7,7 @@ Machine learning, Agentic AI
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark_mode.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/light_mode.svg">
-  <img alt="Terminal-style overview of my setup, languages, and GitHub stats" src="assets/dark_mode.svg">
+  <img alt="ASCII portrait beside a terminal-style overview of my setup, languages, and GitHub stats" src="assets/dark_mode.svg">
 </picture>
 
 ## GitHub activity

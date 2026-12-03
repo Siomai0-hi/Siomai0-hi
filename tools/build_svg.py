@@ -81,6 +81,12 @@ PHOTO_TONES = (
     ".`", ",'", "-:", "^~_", "!|i", "/\\()", "rlct", "vun", "jxs+",
     "CYJf", "yLak", "TzI7", "FSPZ", "oeG0", "UAEN", "dhKB", "8%Wm", "M#@",
 )
+# Glyphs with similar ink coverage share a level. Separate the source converter's
+# tone order from the display ramp so nearby tones don't swap from heavy to light.
+PHOTO_GLYPHS = (
+    ":_~", "!/\\", "r^+", "lct()", "ivY7", "xsfJ",
+    "nCeyo", "akZP", "AShG", "dKE8", "WNM@",
+)
 
 PANEL_X = 412
 Y0 = 30
@@ -260,12 +266,13 @@ def photo_ink(light: bool) -> dict[str, tuple[str, str]]:
     """Select the glyph and ink strength for each source tone on this background."""
     ink = {}
     last = len(PHOTO_TONES) - 1
+    # Keep light-theme highlights off the punctuation end of the ramp so the
+    # nose and cheeks remain visible on white, especially on narrow screens.
+    min_weight, max_weight = (2, 9) if light else (0, len(PHOTO_GLYPHS) - 1)
     for index, marks in enumerate(PHOTO_TONES):
-        weight = last - index if light else index
-        glyphs = PHOTO_TONES[weight]
-        strength = weight / last
-        floor = 0.28 if light else 0.32
-        opacity = f"{floor + (1 - floor) * strength:.1f}"
+        strength = (last - index if light else index) / last
+        glyphs = PHOTO_GLYPHS[round(min_weight + (max_weight - min_weight) * strength)]
+        opacity = f"{0.42 + 0.56 * strength ** 0.8:.2f}"
         for j, mark in enumerate(marks):
             ink[mark] = (glyphs[j % len(glyphs)], opacity)
     return ink
@@ -295,10 +302,19 @@ def render_ascii(theme_name: str) -> str:
     size = ASCII_HEIGHT / height
     top = (H - ASCII_HEIGHT) / 2
     weight = "bold" if toned else "normal"
-    out = [
+    out = []
+    if toned:
+        left, right = ASCII_X - 6, PANEL_X - 10
+        upper, lower = top - 10, H - top + 10
+        out.append(
+            f'  <path d="M{left} {upper + 10}v-10h14 M{right - 14} {upper}h14v10 '
+            f'M{left} {lower - 10}v10h14 M{right - 14} {lower}h14v-10" '
+            f'fill="none" stroke="{THEMES[theme_name]["ascii"]}" stroke-opacity="0.35"/>'
+        )
+    out.append(
         f'  <g font-family="{FONT_STACK}" font-size="{size:g}" font-weight="{weight}" '
         f'fill="{THEMES[theme_name]["ascii"]}" xml:space="preserve">'
-    ]
+    )
     for i, row in enumerate(rows):
         y = top + (i + 0.8) * size
         # xml:space="preserve" keeps the leading/trailing spaces that shape the
