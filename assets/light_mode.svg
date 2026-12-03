@@ -91,7 +91,7 @@
     <text x="652" y="410"><tspan fill="#0550ae">facebook.com/davka.davka</tspan></text>
     <text x="412" y="448"><tspan fill="#57606a">- </tspan><tspan fill="#a15c00">GitHub Stats</tspan><tspan fill="#57606a"> ───────────────────────────────────────────</tspan></text>
     <text x="412" y="467"><tspan fill="#a15c00">Repos: </tspan><tspan id="repos" fill="#0550ae">8</tspan><tspan fill="#57606a"> {</tspan><tspan fill="#a15c00">Contributed: </tspan><tspan id="contributed" fill="#0550ae">10</tspan><tspan fill="#57606a">} | </tspan><tspan fill="#a15c00">Stars: </tspan><tspan id="stars" fill="#0550ae">0</tspan></text>
-    <text x="412" y="486"><tspan fill="#a15c00">Commits: </tspan><tspan id="commits" fill="#0550ae">110</tspan><tspan fill="#57606a"> | </tspan><tspan fill="#a15c00">Followers: </tspan><tspan id="followers" fill="#0550ae">3</tspan></text>
+    <text x="412" y="486"><tspan fill="#a15c00">Commits: </tspan><tspan id="commits" fill="#0550ae">115</tspan><tspan fill="#57606a"> | </tspan><tspan fill="#a15c00">Followers: </tspan><tspan id="followers" fill="#0550ae">3</tspan></text>
     <text x="412" y="505"><tspan fill="#a15c00">Lines of Code on GitHub:</tspan><tspan fill="#57606a"> .. </tspan><tspan id="loc" fill="#0550ae">0</tspan><tspan fill="#57606a">  (+</tspan><tspan id="additions" fill="#1a7f37">0</tspan><tspan fill="#57606a">/-</tspan><tspan id="deletions" fill="#cf222e">0</tspan><tspan fill="#57606a">)</tspan></text>
   </g>
 </svg>
