@@ -73,8 +73,8 @@ ADV = FONT_SIZE * 0.6  # 9.6px
 
 W, H = 985, 530
 
-ASCII_X = 16
-ASCII_HEIGHT = 480
+ASCII_X = 26
+ASCII_HEIGHT = 456
 # Photo tones run from shadow to highlight. Equivalent-weight strokes give
 # the hairline, eyelids and mouth directions as well as brightness.
 PHOTO_TONES = (
@@ -278,15 +278,6 @@ def photo_ink(light: bool) -> dict[str, tuple[str, str]]:
     return ink
 
 
-def render_photo_row(row: str, ink: dict[str, tuple[str, str]]) -> str:
-    runs = []
-    glyphs = (ink[ch] if ch != " " else (" ", "") for ch in row.rstrip(" "))
-    for opacity, group in groupby(glyphs, key=lambda item: item[1]):
-        text = escape("".join(char for char, _ in group))
-        runs.append(f'<tspan fill-opacity="{opacity}">{text}</tspan>' if opacity else text)
-    return "".join(runs)
-
-
 def render_ascii(theme_name: str) -> str:
     """Left panel: the ASCII portrait, one <text> per row."""
     if not ASCII_FILE.exists():
@@ -300,27 +291,39 @@ def render_ascii(theme_name: str) -> str:
     ink = photo_ink(theme_name == "light")
     toned = (cols, height) == PORTRAIT_GRID and set("".join(source)).issubset(ink.keys() | {" "})
     size = ASCII_HEIGHT / height
+    advance = size * 0.6
     top = (H - ASCII_HEIGHT) / 2
     weight = "bold" if toned else "normal"
     out = []
     if toned:
-        left, right = ASCII_X - 6, PANEL_X - 10
-        upper, lower = top - 10, H - top + 10
+        left, right = 10, PANEL_X - 10
+        upper, lower = 15, H - 15
         out.append(
             f'  <path d="M{left} {upper + 10}v-10h14 M{right - 14} {upper}h14v10 '
             f'M{left} {lower - 10}v10h14 M{right - 14} {lower}h14v-10" '
             f'fill="none" stroke="{THEMES[theme_name]["ascii"]}" stroke-opacity="0.35"/>'
         )
     out.append(
-        f'  <g font-family="{FONT_STACK}" font-size="{size:g}" font-weight="{weight}" '
-        f'fill="{THEMES[theme_name]["ascii"]}" xml:space="preserve">'
+        f'  <g id="portrait" font-family="{FONT_STACK}" font-size="{size:g}" '
+        f'font-weight="{weight}" fill="{THEMES[theme_name]["ascii"]}">'
     )
     for i, row in enumerate(rows):
         y = top + (i + 0.8) * size
-        # xml:space="preserve" keeps the leading/trailing spaces that shape the
-        # portrait. Without it the XML parser collapses them and the art skews.
-        text = render_photo_row(row, ink) if toned else escape(row.rstrip(" "))
-        out.append(f'    <text x="{ASCII_X}" y="{y:g}">{text}</text>')
+        if toned:
+            # Chromium can drop leading spaces before a <tspan> even with
+            # xml:space="preserve". Anchor each glyph to its cell instead.
+            cells = [(column, ink[ch]) for column, ch in enumerate(row) if ch != " "]
+            if not cells:
+                continue
+            positions = " ".join(f"{ASCII_X + column * advance:g}" for column, _ in cells)
+            runs = []
+            for opacity, group in groupby((glyph for _, glyph in cells), key=lambda glyph: glyph[1]):
+                text = escape("".join(char for char, _ in group))
+                runs.append(f'<tspan fill-opacity="{opacity}">{text}</tspan>')
+            out.append(f'    <text x="{positions}" y="{y:g}">{"".join(runs)}</text>')
+        else:
+            text = escape(row.rstrip(" ")).replace(" ", "&#160;")
+            out.append(f'    <text x="{ASCII_X}" y="{y:g}">{text}</text>')
     out.append("  </g>")
     return "\n".join(out)
 
