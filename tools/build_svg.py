@@ -125,6 +125,7 @@ THEMES = {
         "value": "#a5d6ff",
         "muted": "#6e7681",
         "ascii": "#c4e2f9",
+        "terminal_portrait": "#aab7c3",
         "jacket": "#54b6a6",
         "shirt": "#b3c8d6",
         "add": "#3fb950",
@@ -138,6 +139,7 @@ THEMES = {
         "value": "#0550ae",
         "muted": "#57606a",
         "ascii": "#113965",
+        "terminal_portrait": "#415160",
         "jacket": "#17695f",
         "shirt": "#62788a",
         "add": "#1a7f37",
@@ -311,6 +313,7 @@ def render_ascii(theme_name: str) -> str:
     advance = size * 0.6
     top = (H - ASCII_HEIGHT) / 2
     weight = "bold" if toned else "normal"
+    color_role = "ascii" if toned else "terminal_portrait"
     out = []
     if toned:
         left, right = 10, PANEL_X - 10
@@ -322,7 +325,7 @@ def render_ascii(theme_name: str) -> str:
         )
     out.append(
         f'  <g id="portrait" font-family="{FONT_STACK}" font-size="{size:g}" '
-        f'font-weight="{weight}" fill="{THEMES[theme_name]["ascii"]}">'
+        f'font-weight="{weight}" fill="{colors[color_role]}">'
     )
     for i, row in enumerate(rows):
         y = top + (i + 0.8) * size

@@ -1,48 +1,30 @@
-                  tnucc/\/!|_!|   i/\i/\(ct
-                ut':`,~-:,_i,.`^:::'::-^-//c
-               n_^:--_~:_i_::,...``:::_^^|^^^/)
-              l-:^i-:,-,^-\','``.`..'':(\_^',:^vu
-             c:.`':::-''`,^`.-'``...',:^((|\i!_\(()
-            \:``.,''.`''`',,__i_-.`.``:^!^^_~li:--')
-           (:.'_:'-,,,:-^^icxYx+lvt!:`',.^:'':i,.``!
-          l/:'`'':'':''iujlJJJyzjsSZs_.`:'--,.:~,.`|
-          t',````....,!nll+7azZF7TSoda:,'-:^^-,,:-./
-          i':``...,`,!_(LooooeZodKWKmdz:`~--:'^~,:'|
-          !..`..`,_cxyNW%W8MMM8Bh8NEeoNJ|--':__~i_:i
-          /``.`:\vll((/lxkS%8KNSfLxxYYSzLl:,`':_|::l
-          )_`..v+JjoAAzyfxf7LZTyzSoUmWmmWoy_-`,:`-r
-           \`..fJaSWmmKoSjfLSNezaSAdmW@@WWBZx)`,`r
-            !.:zzkkkkffSozya%#@moon!--(ckGBmdj`.-r
-             \|FY(|\l|nnLWEPd##MMAxxlxWSzzA#mF.'t
-              +ZSzZNNooN@m77dmM#MMMWd8WMMMM#Md_-y
-             sLZN##W%#@@8F7eNB%#E%WM#mm#MMM#@dLBLj
-             YJPAMMmmm@WACSPGAEBddGEM#M@#MMMmdNGmK
-             jISPdWmm#WSJkx\vLLlLAFSM###MMW%EBElL%P
-             jTTzNBKENNFL+)rLaSTxaZdd%mMMNKeSPTFYKG
-            Y+sayZZzedWKWoABMmS%%m#MMMMM%edEUTCMm8
-             YjkaTFZkFNEEAKPzF7EAMMW%dM#dmNdNoa#M
-             lTCaCLTCkkzPkllv+Tf/!kPPGoBGeBEeelS
-               zzLJzyj++/(tCYakyLyuvxJPeZGAANF
-                TkxJfCsJJss+fffTkazTGSzTeNAGUk
-                xTkCC+kLfCsull|ljf7ZFTLTTZFPC
-                 lYxjuJfyy7zzzoPSzo7eePTLTfY
-                   fllsaazkTTTTTTENooPYfvs+
-                    nvnvujsnCafCfCaZTflr
-                       cujnncnlcrr+surk{
-                     {{}nvvvnxxxxxYYYYL{{{{
-                ***[{{{{{>unnn+jxsfCY>{{{{{]**
-            ;;;;]**[{{{{{}>>uvv+x+x>>}{{{{{]**[;;;
-         ;;;;;;;]***[{{{{{}}>>>>>>>}}{{{{{]***[===;;;;
-       ;;;;;;;;;;]**[{{{{{{{}}}}}}}}}}}}}{]**[=======;;;
-     ;;;;;;;;;;;;]**[[{{{{{{{{{{{{{{}}}}}]]**[========;;;;
-    ;;=;;;;;;;;;;]***[{{{{{{{{{{{{{{{}}}}]***[;========;;;;
-   ;;===;;;;;=;;;;]**[}}}{{{{{{{{{{{{{}}}]**[;;;;=====;;;;;;
-   ;;;;;;;;;==;;;;]***[}}}}{{{{{{{{{{{{}]***[;;;;==;;;;;;=;;
-  ;;;;;;;;;======;;;;;[}}}}}{{{{{{{{{{{{];>>>>>>>>=;;;;;;;=;;
-  ;;;;;;;;;========;;;[}}}}}}{{{{{{{{{{{]==******;==;;;;;;=;;
-  ;;;;;;;;;========;;;;[}}}}}}}}}}{{{{{]=======;;;;=;;;;;;;;;
-  ;;;;;;;;=;;;======;;;[{{{{{{}}}}}}}}{]========;;;;=;;;;;;;;
-   ;;;;;;;=;;;;;;;;;;;=[[{{{{{{}}}}}}}]];========;;;=;;;;;;;
-    ;;;;;=;;;;;;;;;;;;==[{{{{{{{}}}}}}];;;;======;;;;=;;;;;
-      ;;;=;;;;;;;;;;;;;;[{{{{{{{{}}}}}];;;;;;;;;;;;;;=;;;
-          ;;;;;;;;;;;;;;[[{{{{{{{{{{{]];;;;;;;;;;;;;;
+                  ____LL__,,
+        __Lue^|+v?\lLTTY\;,__,
+     _+ofJfT;''''''''\;;^++^^^_
+    ua+++,,_;++~~-,---'!;^~~~/t
+   jWC!''__?''--__-''-_'^~:~~._+
+   ?Tr,__+r_,___-__-___!_,~'__+_;
+   _r_'++~;\;,'-,'--'-''''~~~'^Cj,
+   ^L_,'~,;^''__,____:___.'_~.,_xL
+    \uL~~+^~,__+j1L)L_;/_,,'''_,'^r
+    )j,,_~++_;)jZqqqjjjjL___,-\L_('
+    J%c''-,_^;Tff%MMMm%KZ#v+,,--)r
+     )+   __;;L___/?ff^'_____,  !
+      '_  jcvf??^+\jjL;+)fffL) '
+       '__KL_____)jq&kL(_____j_
+       __qqqqaujuqm&&hajujuuqqL
+       jMMqmmqq&KhqW%KuhqmWmmML
+      `fuM%MMMhhc#fTTT?U%WMMUUt
+       lCZSCkhZjqL_____jmqU%ZZf,
+       '?aZaZ#h%MMMCahCSKZTffvL'
+        `lCff#fTT'_''''???T?fJr
+        ~/TfT\\+^T??^f^+;/rTT'
+ _____,- `'''~^^_______^^^^^'.,
+ MZZZh( `` `:'~/?f??ff?+^'`..``__
+ maaCjC,    `'''''~''-'.,---- _^)LLLL_,
+ WqqqUCc,     ```````-`'-'-`  _)jaqqqWL
+ `T#K#auL_       ` ``  `-``   (uZqmMTJ(
+ _'-.._``_ -.                _jjmhjfSmL
+ muuLLL___~~__-      `      _jmCajZZaML
+ MKKKZZqmKeL_j__           _q%MqWMWMmf'
+ Kffjuq&KqaMK%MMqL_       jMUfffMMf'`_,
