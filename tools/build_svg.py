@@ -324,7 +324,7 @@ def render_ascii(theme_name: str) -> str:
             f'fill="none" stroke="{THEMES[theme_name]["ascii"]}" stroke-opacity="0.35"/>'
         )
     out.append(
-        f'  <g id="portrait" font-family="{FONT_STACK}" font-size="{size:g}" '
+        f'  <g id="portrait" font-family="{FONT_STACK}" font-size="{size:.6f}" '
         f'font-weight="{weight}" fill="{colors[color_role]}">'
     )
     for i, row in enumerate(rows):
@@ -343,10 +343,10 @@ def render_ascii(theme_name: str) -> str:
                 text = escape("".join(char for char, _, _ in group))
                 fill = f' fill="{colors[role]}"' if role != "ascii" else ""
                 runs.append(f'<tspan fill-opacity="{opacity}"{fill}>{text}</tspan>')
-            out.append(f'    <text x="{positions}" y="{y:g}">{"".join(runs)}</text>')
+            out.append(f'    <text x="{positions}" y="{y:.6f}">{"".join(runs)}</text>')
         else:
             text = escape(row.rstrip(" ")).replace(" ", "&#160;")
-            out.append(f'    <text x="{ASCII_X}" y="{y:g}">{text}</text>')
+            out.append(f'    <text x="{ASCII_X}" y="{y:.6f}">{text}</text>')
     out.append("  </g>")
     return "\n".join(out)
 

@@ -5,8 +5,8 @@ Centre assets/ascii.txt on the card's character grid.
 Why this exists
     ascii.txt can be edited by hand in a browser ASCII-art converter, which
     produces whatever size the source image happened to be -- e.g. 51x21.
-    Short artwork uses the original 40x30 grid. Taller portraits use a finer
-    64x48 grid in the same physical space, retaining detail around the eyes.
+    Short artwork uses the original 40x30 grid. A 48x36 composition uses its
+    own grid, and other taller portraits use the finer 64x48 grid.
 
 Strategy
     1. Trim fully blank border rows/columns so the art fills the frame.
@@ -29,6 +29,7 @@ import pathlib
 import sys
 
 COLS, ROWS = 40, 30
+TERMINAL_GRID = (48, 36)
 PORTRAIT_GRID = (64, 48)
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -36,6 +37,8 @@ TARGET = ROOT / "assets" / "ascii.txt"
 
 
 def grid_size(lines: list[str]) -> tuple[int, int]:
+    if len(lines) == TERMINAL_GRID[1] and all(len(row) <= TERMINAL_GRID[0] for row in lines):
+        return TERMINAL_GRID
     return PORTRAIT_GRID if len(lines) > ROWS else (COLS, ROWS)
 
 
