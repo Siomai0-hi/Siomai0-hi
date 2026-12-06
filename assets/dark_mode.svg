@@ -60,7 +60,7 @@
     <text x="412" y="68"><tspan fill="#ffa657">OS:</tspan><tspan fill="#6e7681"> .............. </tspan></text>
     <text x="652" y="68"><tspan fill="#a5d6ff">Arch Linux</tspan></text>
     <text x="412" y="87"><tspan fill="#ffa657">Uptime:</tspan><tspan fill="#6e7681"> .............. </tspan></text>
-    <text x="652" y="87"><tspan id="uptime" fill="#a5d6ff">19 years, 3 months, 2 days</tspan></text>
+    <text x="652" y="87"><tspan id="uptime" fill="#a5d6ff">19 years, 3 months, 3 days</tspan></text>
     <text x="412" y="106"><tspan fill="#ffa657">Host:</tspan><tspan fill="#6e7681"> .............. </tspan></text>
     <text x="652" y="106"><tspan fill="#a5d6ff">MUST</tspan></text>
     <text x="412" y="125"><tspan fill="#ffa657">Kernel:</tspan><tspan fill="#6e7681"> .............. </tspan></text>
