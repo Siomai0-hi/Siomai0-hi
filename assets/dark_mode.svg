@@ -60,7 +60,7 @@
     <text x="412" y="68"><tspan fill="#ffa657">OS:</tspan><tspan fill="#6e7681"> .............. </tspan></text>
     <text x="652" y="68"><tspan fill="#a5d6ff">Arch Linux</tspan></text>
     <text x="412" y="87"><tspan fill="#ffa657">Uptime:</tspan><tspan fill="#6e7681"> .............. </tspan></text>
-    <text x="652" y="87"><tspan id="uptime" fill="#a5d6ff">19 years, 3 months, 6 days</tspan></text>
+    <text x="652" y="87"><tspan id="uptime" fill="#a5d6ff">19 years, 3 months, 7 days</tspan></text>
     <text x="412" y="106"><tspan fill="#ffa657">Host:</tspan><tspan fill="#6e7681"> .............. </tspan></text>
     <text x="652" y="106"><tspan fill="#a5d6ff">MUST</tspan></text>
     <text x="412" y="125"><tspan fill="#ffa657">Kernel:</tspan><tspan fill="#6e7681"> .............. </tspan></text>
@@ -90,7 +90,7 @@
     <text x="652" y="410"><tspan fill="#a5d6ff">facebook.com/davka.davka</tspan></text>
     <text x="412" y="448"><tspan fill="#6e7681">- </tspan><tspan fill="#ffa657">GitHub Stats</tspan><tspan fill="#6e7681"> ───────────────────────────────────────────</tspan></text>
     <text x="412" y="467"><tspan fill="#ffa657">Repos: </tspan><tspan id="repos" fill="#a5d6ff">8</tspan><tspan fill="#6e7681"> {</tspan><tspan fill="#ffa657">Contributed: </tspan><tspan id="contributed" fill="#a5d6ff">10</tspan><tspan fill="#6e7681">} | </tspan><tspan fill="#ffa657">Stars: </tspan><tspan id="stars" fill="#a5d6ff">0</tspan></text>
-    <text x="412" y="486"><tspan fill="#ffa657">Commits: </tspan><tspan id="commits" fill="#a5d6ff">122</tspan><tspan fill="#6e7681"> | </tspan><tspan fill="#ffa657">Followers: </tspan><tspan id="followers" fill="#a5d6ff">3</tspan></text>
+    <text x="412" y="486"><tspan fill="#ffa657">Commits: </tspan><tspan id="commits" fill="#a5d6ff">123</tspan><tspan fill="#6e7681"> | </tspan><tspan fill="#ffa657">Followers: </tspan><tspan id="followers" fill="#a5d6ff">3</tspan></text>
     <text x="412" y="505"><tspan fill="#ffa657">Lines of Code on GitHub:</tspan><tspan fill="#6e7681"> .. </tspan><tspan id="loc" fill="#a5d6ff">524,669</tspan><tspan fill="#6e7681">  (+</tspan><tspan id="additions" fill="#3fb950">518,163</tspan><tspan fill="#6e7681">/-</tspan><tspan id="deletions" fill="#f85149">-6,506</tspan><tspan fill="#6e7681">)</tspan></text>
   </g>
 </svg>
