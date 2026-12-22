@@ -1,4 +1,4 @@
-# Өндөг анхдагч уу? Тахиа анхдагч УУ?
+# Dead son better than failed son ks
 
 MUST AI student
 
